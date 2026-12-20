@@ -29,6 +29,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -234,8 +235,8 @@ class MainActivity : AppCompatActivity() {
                 switchToTab(index)
                 closeTabSwitcher()
             },
-            onTabClosed = { index ->
-                closeTab(index)
+            onTabMenu = { index ->
+                showTabMenu(index)
             }
         )
         rvTabs.layoutManager = GridLayoutManager(this, 3)
@@ -402,6 +403,53 @@ class MainActivity : AppCompatActivity() {
         activeTabIndex = -1
         createNewTab(defaultHomeUrl, switchTo = true)
         closeTabSwitcher()
+    }
+
+    /** Menú de una pestaña (se abre manteniendo OK sobre la tarjeta). */
+    private fun showTabMenu(index: Int) {
+        if (index !in tabs.indices) return
+        val tab = tabs[index]
+
+        val labels = mutableListOf("Abrir", "Cerrar pestaña")
+        val actions = mutableListOf<() -> Unit>(
+            { switchToTab(index); closeTabSwitcher() },
+            { closeTab(index) }
+        )
+        if (tabs.size > 1) {
+            labels.add("Cerrar las demás")
+            actions.add { closeOtherTabs(index) }
+        }
+        labels.add("Cancelar")
+        actions.add { }
+
+        AlertDialog.Builder(this)
+            .setTitle(tab.title.ifBlank { "Nueva pestaña" })
+            .setItems(labels.toTypedArray()) { _, which ->
+                // Se ejecuta cuando el menú ya se cerró, para no perder el foco del D-Pad
+                rvTabs.post { actions[which]() }
+            }
+            .show()
+    }
+
+    private fun closeOtherTabs(keepIndex: Int) {
+        if (keepIndex !in tabs.indices) return
+        val keep = tabs[keepIndex]
+        tabs.filter { it !== keep }.forEach { tab ->
+            tab.preview?.recycle()
+            webViewContainer.removeView(tab.webView)
+            tab.webView.stopLoading()
+            tab.webView.destroy()
+        }
+        tabs.clear()
+        tabs.add(keep)
+        activeTabIndex = -1
+        switchToTab(0)
+        updateTabCounterBadge()
+        tabsAdapter.notifyDataSetChanged()
+        rvTabs.post {
+            rvTabs.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus()
+                ?: btnNewTab.requestFocus()
+        }
     }
 
     private fun updateTabCounterBadge() {

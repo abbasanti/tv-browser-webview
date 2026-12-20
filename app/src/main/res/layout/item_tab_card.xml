@@ -10,34 +10,18 @@
     android:orientation="vertical"
     android:padding="10dp">
 
-    <!-- Cabecera de la tarjeta de pestaña (título + botón cerrar X) -->
-    <LinearLayout
+    <!-- Título de la pestaña. Se cierra con OK mantenido (menú) -->
+    <TextView
+        android:id="@+id/txtTabTitle"
         android:layout_width="match_parent"
-        android:layout_height="34dp"
+        android:layout_height="26dp"
+        android:ellipsize="end"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/txtTabTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="Nueva pestaña"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnCloseTab"
-            style="@style/TvToolbarButton"
-            android:layout_width="34dp"
-            android:layout_height="32dp"
-            android:layout_marginStart="6dp"
-            android:text="✕"
-            android:textSize="13sp" />
-    </LinearLayout>
+        android:maxLines="1"
+        android:text="Nueva pestaña"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
     <!-- Miniatura de la página -->
     <ImageView
@@ -50,33 +34,16 @@
         android:contentDescription="Vista previa de pestaña"
         android:scaleType="centerCrop" />
 
-    <!-- Pie de tarjeta con URL y botón Abrir -->
-    <LinearLayout
+    <!-- URL de la pestaña -->
+    <TextView
+        android:id="@+id/txtTabUrl"
         android:layout_width="match_parent"
-        android:layout_height="34dp"
+        android:layout_height="22dp"
+        android:ellipsize="end"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/txtTabUrl"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="https://www.google.com"
-            android:textColor="#9E9EA7"
-            android:textSize="12sp" />
-
-        <Button
-            android:id="@+id/btnSelectTab"
-            style="@style/TvToolbarButton"
-            android:layout_width="wrap_content"
-            android:layout_height="32dp"
-            android:layout_marginStart="6dp"
-            android:paddingHorizontal="12dp"
-            android:text="Abrir"
-            android:textSize="12sp" />
-    </LinearLayout>
+        android:maxLines="1"
+        android:text="https://www.google.com"
+        android:textColor="#9E9EA7"
+        android:textSize="12sp" />
 
 </LinearLayout>

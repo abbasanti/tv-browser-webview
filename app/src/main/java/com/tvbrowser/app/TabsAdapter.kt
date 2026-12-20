@@ -4,7 +4,6 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -14,7 +13,7 @@ class TabsAdapter(
     private val tabs: List<TabItem>,
     private val getActiveIndex: () -> Int,
     private val onTabSelected: (Int) -> Unit,
-    private val onTabClosed: (Int) -> Unit
+    private val onTabMenu: (Int) -> Unit
 ) : RecyclerView.Adapter<TabsAdapter.TabViewHolder>() {
 
     inner class TabViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -22,8 +21,6 @@ class TabsAdapter(
         val txtTitle: TextView = itemView.findViewById(R.id.txtTabTitle)
         val txtUrl: TextView = itemView.findViewById(R.id.txtTabUrl)
         val imgPreview: ImageView = itemView.findViewById(R.id.imgTabPreview)
-        val btnClose: Button = itemView.findViewById(R.id.btnCloseTab)
-        val btnSelect: Button = itemView.findViewById(R.id.btnSelectTab)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TabViewHolder {
@@ -52,20 +49,22 @@ class TabsAdapter(
         )
         holder.txtTitle.setTextColor(if (isActive) Color.parseColor("#60A5FA") else Color.WHITE)
 
-        // Permitir seleccionar tocando toda la tarjeta con el D-Pad o el botón "Abrir"
+        // OK: abrir la pestaña
         holder.cardContainer.setOnClickListener {
             val idx = holder.bindingAdapterPosition
             if (idx != RecyclerView.NO_POSITION) onTabSelected(idx)
         }
 
-        holder.btnSelect.setOnClickListener {
+        // OK mantenido: menú con más opciones (abrir, cerrar, cerrar las demás)
+        holder.cardContainer.isLongClickable = true
+        holder.cardContainer.setOnLongClickListener {
             val idx = holder.bindingAdapterPosition
-            if (idx != RecyclerView.NO_POSITION) onTabSelected(idx)
-        }
-
-        holder.btnClose.setOnClickListener {
-            val idx = holder.bindingAdapterPosition
-            if (idx != RecyclerView.NO_POSITION) onTabClosed(idx)
+            if (idx != RecyclerView.NO_POSITION) {
+                onTabMenu(idx)
+                true
+            } else {
+                false
+            }
         }
     }
 

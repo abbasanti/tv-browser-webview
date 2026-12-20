@@ -199,6 +199,15 @@
                 android:text="Volver (Atrás)" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/txtTabsHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="OK abre la pestaña · Mantené OK para más opciones (cerrar, cerrar las demás)"
+            android:textColor="#9E9EA7"
+            android:textSize="13sp" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvTabs"
             android:layout_width="match_parent"

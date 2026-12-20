@@ -19,3 +19,7 @@ La dirección con el código acepta pedidos GET, así que se puede automatizar:
 `http://IP-DE-LA-TV:8080/open?k=CODIGO&url=LINK`
 
 Con una app como *HTTP Shortcuts* (Android) o un atajo de *Atajos* (iPhone) podés armar un acceso directo que aparezca en el menú "Compartir" y mande el link actual a esa dirección.
+
+## Pestañas
+
+En el selector de pestañas, **OK** abre la pestaña y **mantener OK** abre un menú con: Abrir, Cerrar pestaña, Cerrar las demás y Cancelar.
